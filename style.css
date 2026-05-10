@@ -1,0 +1,160 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    background:linear-gradient(135deg,#020617,#0f172a,#111827);
+}
+
+/* Background */
+
+.bg{
+    position:absolute;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+}
+
+.bg span{
+    position:absolute;
+    bottom:-100px;
+    border-radius:50%;
+    background:rgba(255,255,255,0.07);
+    animation:float 14s linear infinite;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(0) rotate(0deg);
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-1200px) rotate(720deg);
+        opacity:0;
+    }
+}
+
+.card{
+    position:relative;
+    z-index:2;
+    width:420px;
+    padding:35px;
+    border-radius:25px;
+    text-align:center;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,0.15);
+    box-shadow:0 0 40px rgba(0,0,0,0.5);
+    color:white;
+}
+
+.teddy{
+    font-size:90px;
+    animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-12px);
+    }
+}
+
+h1{
+    margin-top:10px;
+    color:#38bdf8;
+    font-size:40px;
+}
+
+.question{
+    margin-top:20px;
+    font-size:22px;
+    min-height:90px;
+    line-height:1.5;
+    transition:0.3s;
+}
+
+.count{
+    margin-top:10px;
+    color:#93c5fd;
+    font-size:18px;
+}
+
+.buttons{
+    margin-top:30px;
+    display:flex;
+    justify-content:center;
+    gap:20px;
+}
+
+button{
+    border:none;
+    padding:14px 32px;
+    border-radius:40px;
+    font-size:20px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+#yes{
+    background:#22c55e;
+    color:white;
+    box-shadow:0 0 20px rgba(34,197,94,0.5);
+}
+
+#yes:hover{
+    transform:scale(1.1);
+}
+
+#no{
+    background:#ef4444;
+    color:white;
+}
+
+#no:hover{
+    transform:scale(0.95);
+}
+
+.final{
+    position:fixed;
+    inset:0;
+    background:black;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    color:white;
+    animation:zoom 1s ease;
+    text-align:center;
+}
+
+.final h1{
+    font-size:60px;
+}
+
+.final p{
+    margin-top:20px;
+    font-size:28px;
+}
+
+@keyframes zoom{
+    from{
+        transform:scale(0.5);
+        opacity:0;
+    }
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+}

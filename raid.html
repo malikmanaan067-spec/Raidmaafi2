@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raid Forgive Me 😭</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="bg" id="bg"></div>
+
+<div class="card">
+
+    <div class="teddy">🧸</div>
+
+    <h1>Raid 😭</h1>
+
+    <div class="question" id="question">
+        Bhai ab toh maaf karde 😔
+    </div>
+
+    <div class="count" id="count">
+        NO pressed : 0 times 😭
+    </div>
+
+    <div class="buttons">
+        <button id="yes">YES 😎</button>
+        <button id="no">NO 🤡</button>
+    </div>
+
+</div>
+
+<script>
+
+const bg = document.getElementById("bg");
+
+for(let i=0;i<40;i++){
+
+    let bubble = document.createElement("span");
+
+    let size = Math.random()*40 + 10;
+
+    bubble.style.width = size + "px";
+    bubble.style.height = size + "px";
+
+    bubble.style.left = Math.random()*100 + "%";
+
+    bubble.style.animationDuration = (6 + Math.random()*10) + "s";
+
+    bg.appendChild(bubble);
+}
+
+const questions = [
+
+"Bhai ab toh maaf karde 😔",
+"Pizza khilauga fir bhi no? 🍕",
+"Ek aur chance de de 😭",
+"Teddy bhi ro raha hai 🧸",
+"Friendship tod dega kya 😭",
+"Ab toh gussa cool kar 😎",
+"Treat bhi dunga bhai 🍔",
+"Game me MVP dunga 🎮",
+"Ab kya jaan lega 😭",
+"Bhai mazak tha 😔",
+"Free fire ID bhi dunga 😂",
+"Extra cheese pizza 🍕",
+"Chocolate bhi milegi 🍫",
+"System bol raha yes daba 😎",
+"Raid OP hai 🔥",
+"Main sad ho gaya 😭",
+"Ab toh smile kar 😔",
+"Bhai dil toot gaya 💔",
+"NO dabake kya milega 🤡",
+"Friendship.exe error 😭",
+"Please bhai 😔",
+"Ab toh maan ja 😭",
+"Teddy ko bura lag raha 🧸",
+"Treat unlimited 😎",
+"Cold drink bhi 🍹",
+"Burger bhi 🍔",
+"Chicken roll bhi 🌯",
+"Gaming night bhi 🎮",
+"Movie bhi 😎",
+"Ab toh maaf karde bhai 😭",
+"Raid king hai 👑",
+"Main loser hu 😭",
+"Tu jeet gaya 😎",
+"Bas yes karde 😔",
+"System overheating 😭",
+"NO button thak gaya 🤡",
+"Pizza waiting for approval 🍕",
+"Teddy sleeping 😴",
+"Bhai reply bhi nahi de raha 😭",
+"Ab toh dosti bacha le 😔",
+"Mission friendship 💙",
+"Last warning 😭",
+"Ultra last warning 😭",
+"Final last warning 😭",
+"Super final warning 😭",
+"Legendary warning 😭",
+"My respect 📉",
+"Friendship 📉",
+"Sadness 📈",
+"Pizza craving 📈",
+"Ab toh ha bol 😎",
+"System hacked 🤡",
+"NO illegal ho gaya 😭",
+"Raid too dangerous 😳",
+"Maafi pending ⏳",
+"Loading forgiveness... 😭",
+"Internet slow hai ya tu 😭",
+"Bhai pleaseeeee 😭",
+"Ab sirf YES legal hai 😎"
+
+];
+
+let index = 0;
+let noCount = 0;
+
+const question = document.getElementById("question");
+const count = document.getElementById("count");
+
+document.getElementById("no").onclick = () => {
+
+    noCount++;
+
+    index++;
+
+    if(index >= questions.length){
+        index = questions.length - 1;
+    }
+
+    question.innerHTML = questions[index];
+
+    count.innerHTML =
+    "NO pressed : " + noCount + " times 😭";
+
+    if(noCount >= 20){
+
+        document.getElementById("no").innerText =
+        "Stop Bro 😭";
+    }
+
+    if(noCount >= 40){
+
+        document.getElementById("no").style.opacity = "0.5";
+    }
+
+    if(noCount >= 55){
+
+        question.innerHTML =
+        "Congratulations 😎 You unlocked YES button ending";
+
+        document.getElementById("no").disabled = true;
+    }
+};
+
+document.getElementById("yes").onclick = () => {
+
+    document.body.innerHTML = `
+
+    <div class="final">
+
+        <div style="font-size:120px;">🧸🍕🎉</div>
+
+        <h1>RAID NE MAAF KAR DIYA 😎</h1>
+
+        <p>
+            Friendship Restored Successfully 🔥
+        </p>
+
+    </div>
+
+    `;
+};
+
+</script>
+
+</body>
+</html>
